@@ -1,7 +1,7 @@
 # خطة تنفيذ تطبيق «مونتاجي · Montajy»
 ### تطبيق المونتاج الذكي بالذكاء الاصطناعي — وثيقة تصميم المنتج والخطة التقنية
 
-**الإصدار 1.0 — ديسمبر 2026** · المرجع البصري: افتح ملف `index.html` (تصميم الشاشات ونظام التصميم)
+**الإصدار 1.0 — ديسمبر 2026** · المرجع البصري: افتح ملف `design.html` (تصميم الشاشات ونظام التصميم)
 
 > **TL;DR (English):** Montajy is a cross-platform (iOS/Android) AI montage app. Users pick photos & clips; an on-device + cloud AI pipeline selects the best moments, syncs cuts to music beats, writes titles/captions in Arabic & English, and exports social-ready videos — with a manual timeline editor for fine-tuning. Target v1 launch: ~6 months.
 
@@ -70,7 +70,7 @@
 ## 6) الشاشات
 | # | الشاشة | ملاحظة |
 |---|---|---|
-| 1 | البداية / Onboarding | ✅ مصممة في index.html |
+| 1 | البداية / Onboarding | ✅ مصممة في design.html |
 | 2 | الرئيسية / Home | ✅ |
 | 3 | اختيار الملفات / Media picker | ✅ |
 | 4 | تحليل الذكاء الاصطناعي / AI analyzing | ✅ |
@@ -193,7 +193,7 @@
 | منافسة CapCut / InShot | تمايز: تجربة عربية أصيلة + AI Director + خصوصية على الجهاز |
 
 ## 18) الخطوة التالية
-1. مراجعة التصميم في `index.html` وإبداء الملاحظات (ألوان، شاشات، تدفقات).
+1. مراجعة التصميم في `design.html` وإبداء الملاحظات (ألوان، شاشات، تدفقات).
 2. تحويل التصميم إلى **نموذج Figma تفاعلي** قابل للاختبار مع مستخدمين.
 3. ورشة kickoff لتحديد نطاق الـMVP وبدء M0/M1.
 

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Montajy · مونتاجي — Mobile App UI Design</title>
+<style>
+:root{
+  --bg:#0B0C1A; --surface:#15172E; --surface2:#1C1F3D; --line:#2A2D52;
+  --primary:#7C5CFF; --pink:#FF4E8D; --teal:#22D3C5; --gold:#FFC53D;
+  --text:#F2F3FF; --muted:#9AA0C7;
+  --grad:linear-gradient(135deg,#7C5CFF,#FF4E8D);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Tajawal","Helvetica Neue",Arial,sans-serif;padding:36px 18px 90px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto}
+img{max-width:100%}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:58px;height:58px;min-width:58px;border-radius:18px;background:var(--grad);display:grid;place-items:center;box-shadow:0 10px 30px rgba(124,92,255,.45)}
+.brand h1{font-size:25px;line-height:1.25}
+.brand .sub{color:var(--muted);font-size:13px}
+.lang{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;gap:5px}
+.lang-btn{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:800;padding:8px 18px;border-radius:999px;cursor:pointer}
+.lang-btn.active{background:var(--grad);color:#fff}
+.hero-note{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 22px;color:#C9CDF5;font-size:14px}
+.hero-note b{color:#fff}
+
+/* ---------- sections ---------- */
+.sec{margin-top:58px}
+.sec h2{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.sec .desc{color:var(--muted);font-size:13px;margin-bottom:22px;max-width:780px}
+.tag{font-size:11px;font-weight:800;background:rgba(124,92,255,.18);color:#B9A8FF;border:1px solid rgba(124,92,255,.4);padding:4px 11px;border-radius:999px}
+
+/* ---------- phones ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:44px 24px;justify-items:center}
+.phone-wrap{width:272px}
+.phone{width:272px;background:#262849;border-radius:46px;padding:9px;box-shadow:0 24px 60px rgba(0,0,0,.5), inset 0 0 0 2px #3A3D6E}
+.screen{position:relative;width:254px;height:542px;background:#101226;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;font-size:11px;line-height:1.45}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:19px;background:#000;border-radius:999px;z-index:5}
+.phone-label{margin-top:14px;text-align:center;font-size:13.5px;font-weight:800;color:#C9CDF5}
+.phone-label small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:2px}
+
+/* ---------- in-screen atoms ---------- */
+.status{display:flex;justify-content:space-between;align-items:center;padding:13px 18px 4px;font-size:10px;font-weight:700;color:#D7DAFF}
+.pad{padding:12px 14px;display:flex;flex-direction:column;gap:10px;flex:1;overflow:hidden}
+.row{display:flex;align-items:center;gap:9px}
+.between{justify-content:space-between}
+.col{display:flex;flex-direction:column;gap:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:11px}
+.hero{background:var(--grad);border-radius:20px;padding:13px;position:relative;overflow:hidden}
+.hero .bubble{position:absolute;top:-14px;inset-inline-end:-10px;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18)}
+.chip{background:var(--surface2);border:1px solid var(--line);color:#C9CDF5;border-radius:999px;padding:6px 11px;font-size:9.5px;font-weight:800;white-space:nowrap}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent}
+.chip.pro{background:rgba(255,197,61,.15);border-color:rgba(255,197,61,.5);color:var(--gold)}
+.btn{border:0;font:inherit;font-weight:800;border-radius:999px;padding:11px 14px;font-size:11px;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn.p{background:var(--grad);width:100%;box-shadow:0 8px 22px rgba(255,78,141,.35)}
+.btn.o{background:transparent;border:1.5px solid var(--line);color:#D7DAFF}
+.btn.w{background:#fff;color:#191B33}
+.muted{color:var(--muted)}
+.tiny{font-size:9px}
+.sm{font-size:10px}
+.bold{font-weight:800}
+.h2s{font-size:12.5px;font-weight:800}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+
+/* thumbnails */
+.th{border-radius:14px;position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.th .dur{position:absolute;bottom:5px;inset-inline-end:6px;background:rgba(0,0,0,.55);border-radius:7px;padding:2px 6px;font-size:8px;font-weight:700}
+.th .sel{position:absolute;top:5px;inset-inline-end:5px;width:16px;height:16px;border-radius:50%;background:var(--grad);border:2px solid #fff;display:grid;place-items:center;font-size:8px}
+.th .ttl{position:absolute;bottom:5px;inset-inline-start:7px;font-size:8.5px;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.g1{background:linear-gradient(135deg,#7C5CFF,#4E9BFF)}
+.g2{background:linear-gradient(135deg,#FF4E8D,#FF9A5A)}
+.g3{background:linear-gradient(135deg,#22D3C5,#4E9BFF)}
+.g4{background:linear-gradient(135deg,#FFC53D,#FF6B6B)}
+.g5{background:linear-gradient(135deg,#B15CFF,#FF4E8D)}
+.g6{background:linear-gradient(135deg,#2E3A8C,#7C5CFF)}
+.g7{background:linear-gradient(135deg,#0F766E,#22D3C5)}
+
+/* bottom nav */
+.bnav{margin-top:auto;display:flex;justify-content:space-around;align-items:center;background:#14162E;border-top:1px solid var(--line);padding:9px 8px 14px}
+.bnav .it{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8px;font-weight:800;color:var(--muted)}
+.bnav .it.on{color:#fff}
+.fab{width:42px;height:42px;min-width:42px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:19px;color:#fff;box-shadow:0 8px 20px rgba(255,78,141,.45)}
+
+/* switches + bars */
+.sw{width:34px;height:19px;min-width:34px;border-radius:999px;background:var(--grad);position:relative}
+.sw i{position:absolute;top:2px;inset-inline-end:2px;width:15px;height:15px;border-radius:50%;background:#fff}
+.sw.off{background:#343763}
+.sw.off i{inset-inline-end:auto;inset-inline-start:2px}
+.pbar{height:6px;border-radius:99px;background:#272A52;direction:ltr;overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--grad)}
+.ring{position:relative;width:118px;height:118px;margin:6px auto}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:21px;font-weight:800}
+
+/* music wave */
+.wb{width:3px;border-radius:2px;background:#8E7BFF;display:inline-block}
+.wave{display:flex;align-items:center;gap:2.5px;height:22px}
+
+/* timeline */
+.tl-wrap{background:#14162E;border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:7px;position:relative}
+.ruler{height:10px;background:repeating-linear-gradient(90deg,#2A2D52 0 1px,transparent 1px 13px)}
+.clips{display:flex;gap:4px}
+.clip{height:34px;border-radius:8px;display:grid;place-items:center;font-size:8px;font-weight:800;color:rgba(255,255,255,.9)}
+.clip.sel{outline:2px solid #fff;outline-offset:-2px}
+.aud{height:18px;border-radius:7px;background:linear-gradient(90deg,rgba(34,211,197,.25),rgba(34,211,197,.55));display:flex;align-items:center;gap:2px;padding:0 6px}
+.aud i{width:2.5px;background:#22D3C5;border-radius:2px;display:inline-block}
+.playhead{position:absolute;top:14px;bottom:26px;left:56%;width:2px;background:#fff;opacity:.9}
+.playhead::before{content:"";position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:#fff}
+
+/* tools */
+.tools{display:flex;justify-content:space-between;padding:2px 2px 0}
+.tool{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8px;font-weight:800;color:#C9CDF5}
+.tool .ic{width:32px;height:32px;border-radius:11px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-size:13px}
+
+/* settings rows */
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid #23264A}
+.srow:last-child{border-bottom:0}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:4px;gap:4px}
+.seg .lang-btn{padding:7px 12px;font-size:10px;flex:1}
+
+/* share circles */
+.sc{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900;color:#fff}
+
+/* ---------- page-level cards ---------- */
+.big-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
+.cards4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.swatch{height:72px;border-radius:15px;border:1px solid rgba(255,255,255,.12);margin-bottom:8px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #2A2D52;font-size:12.5px}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:13px}
+.step{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.step .n{width:26px;height:26px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-size:11px;font-weight:900;margin-bottom:8px}
+footer{margin-top:64px;text-align:center;color:var(--muted);font-size:12.5px;line-height:2}
+footer b{color:#C9CDF5}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ HEADER ============ -->
+<header class="top">
+  <div class="brand">
+    <div class="mark">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="9" width="18" height="11" rx="2.5" fill="white" opacity="0.95"/>
+        <path d="M3 9l3-5h4l-3 5H3z" fill="white" opacity="0.8"/>
+        <path d="M10 9l3-5h4l-3 5h-4z" fill="white" opacity="0.6"/>
+        <path d="M17.5 3.5l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9.9-1.9z" fill="white"/>
+      </svg>
+    </div>
+    <div>
+      <h1><span data-ar="مونتاجي · Montajy" data-en="Montajy · مونتاجي">مونتاجي · Montajy</span></h1>
+      <p class="sub"><span data-ar="تصميم تطبيق موبايل للمونتاج الذكي — UI/UX + خطة تنفيذ" data-en="Mobile app UI/UX design for an AI montage studio — plus implementation plan">تصميم تطبيق موبايل للمونتاج الذكي — UI/UX + خطة تنفيذ</span></p>
+    </div>
+  </div>
+  <div class="lang">
+    <button class="lang-btn active" data-lang="ar" onclick="setLang('ar')">عربي</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+  </div>
+</header>
+
+<div class="hero-note">
+  <b data-ar="الفكرة:" data-en="The idea:">الفكرة:</b>
+  <span data-ar=" تطبيق يحوّل صورك وفيديوهاتك لمونتاج احترافي جاهز للمشاركة بالذكاء الاصطناعي — يختار أفضل اللقطات، يقص على الإيقاع، يكتب التترات بالعربي والإنجليزي — مع محرر يدوي كامل للتعديل. اضغط على «عربي / English» في الأعلى لتبديل لغة كل التصميمات." data-en=" Turn your photos & clips into a share-ready montage with AI — best-shot selection, beat-synced cuts, Arabic/English captions — plus a full manual editor. Use the Arabic/English toggle above to switch the whole design."> تطبيق يحوّل صورك وفيديوهاتك لمونتاج احترافي جاهز للمشاركة بالذكاء الاصطناعي — يختار أفضل اللقطات، يقص على الإيقاع، يكتب التترات بالعربي والإنجليزي — مع محرر يدوي كامل للتعديل. اضغط على «عربي / English» في الأعلى لتبديل لغة كل التصميمات.</span>
+</div>
+
+<!-- ============ SCREENS ============ -->
+<section class="sec">
+  <h2><span data-ar="الشاشات الأساسية" data-en="Core Screens">الشاشات الأساسية</span> <span class="tag">9 Screens</span></h2>
+  <p class="desc" data-ar="المسار الأساسي: البداية ← الرئيسية ← اختيار الملفات ← تحليل الذكاء الاصطناعي ← المعاينة ← التصدير. كل شاشة بتدعم العربية والإنجليزية مع تخطيط RTL/LTR." data-en="Core flow: Onboarding → Home → Media picker → AI analyzing → Preview → Export. Every screen supports Arabic & English with full RTL/LTR layout.">المسار الأساسي: البداية ← الرئيسية ← اختيار الملفات ← تحليل الذكاء الاصطناعي ← المعاينة ← التصدير. كل شاشة بتدعم العربية والإنجليزية مع تخطيط RTL/LTR.</p>
+
+  <div class="grid">
+
+    <!-- ===== 1. Onboarding ===== -->
+    <div class="phone-wrap">
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>▲ 100%</span></div>
+        <div class="pad" style="align-items:center;text-align:center;justify-content:space-between">
+          <div class="col" style="align-items:center;gap:12px;margin-top:34px">
+            <div class="mark" style="width:64px;height:64px;min-width:64px;border-radius:20px">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="9" width="18" height="11" rx="2.5" fill="white" opacity="0.95"/>
+                <path d="M3 9l3-5h4l-3 5H3z" fill="white" opacity="0.8"/>
+                <path d="M10 9l3-5h4l-3 5h-4z" fill="white" opacity="0.6"/>
+                <path d="M17.5 3.5l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9.9-1.9z" fill="white"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-size:20px;font-weight:900" data-ar="مونتاجي" data-en="Montajy">مونتاجي</div>
+              <div class="muted sm" data-ar="Montajy — مساعدك الذكي للمونتاج" data-en="Montajy — your AI montage assistant">Montajy — مساعدك الذكي للمونتاج</div>
+            </div>
+            <p class="sm" style="max-width:190px;color:#C9CDF5" data-ar="من اللقطات للفيديو في دقيقة ✦ اختار صورك وفيديوهاتك وسيب الذكاء الاصطناعي يعمل الباقي" data-en="From clips to cinema in a minute ✦ Pick your photos & clips and let AI do the rest">من اللقطات للفيديو في دقيقة ✦ اختار صورك وفيديوهاتك وسيب الذكاء الاصطناعي يعمل الباقي</p>
+          </div>
+          <div class="row" style="gap:8px">
+            <span class="chip on">العربية</span>
+            <span class="chip">English</span>
+          </div>
+          <div class="col" style="width:100%;gap:8px">
+            <button class="btn p" data-ar="ابدأ الآن" data-en="Get Started">ابدأ الآن</button>
+            <button class="btn o" data-ar="عندي حساب" data-en="I have an account">عندي حساب</button>
+            <p class="tiny muted" data-ar="بالمتابعة أنت توافق على الشروط وسياسة الخصوصية" data-en="By continuing you agree to the Terms & Privacy Policy">بالمتابعة أنت توافق على الشروط وسياسة الخصوصية</p>
+          </div>
+        </div>
+      </div></div>
+      <p class="phone-label"><span data-ar="البداية" data-en="Onboarding">البداية</span><small data-ar="شاشة الترحيب واختيار اللغة" data-en="Welcome & language selection">شاشة الترحيب واختيار اللغة</small></p>
+    </div>
+
+    <!-- ===== 2. Home ===== -->
+    <div class="phone-wrap">
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>▲ 100%</span></div>
+        <div class="pad">
+          <div class="row between">
+            <div class="col">
+              <div class="h2s" data-ar="مساء الخير يا نجم ✨" data-en="Hey, superstar ✨">مساء الخير يا نجم ✨</div>
+              <div class="muted tiny" data-ar="جاهز نعمل فيديو جديد؟" data-en="Ready for a new video?">جاهز نعمل فيديو جديد؟</div>
+            </div>
+            <div class="row" style="gap:6px">
+              <div class="av" style="width:32px;height:32px;min-width:32px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:900">M</div>
+            </div>
+          </div>
+
+          <div class="hero">
+            <div class="bubble"></div>
+            <div class="row between">
+              <div class="col" style="gap:3px">
+                <div class="bold" style="font-size:12.5px" data-ar="اعمل فيديو بالذكاء الاصطناعي" data-en="Create a video with AI">اعمل فيديو بالذكاء الاصطناعي</div>
+                <div class="tiny" style="opacity:.92" data-ar="اختار لقطاتك وسيب الباقي علينا" data-en="Pick your clips — we do the rest">اختار لقطاتك وسيب الباقي علينا</div>
+              </div>
+              <div style="width:34px;height:34px;min-width:34px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:15px">✦</div>
+            </div>
+            <button class="btn w" style="margin-top:9px;width:auto;padding:8px 18px" data-ar="ابدأ" data-en="Start">ابدأ</button>
+          </div>
+
+          <div class="row between">
+            <div class="h2s" data-ar="مشاريعك الأخيرة" data-en="Recent projects">مشاريعك الأخيرة</div>
+            <div class="tiny grad-text" data-ar="الكل" data-en="All">الكل</div>
+          </div>
+          <div class="row" style="gap:8px">
+            <div class="col" style="flex:1;gap:5px">
+              <div class="th g1" style="height:58px"><span style="font-size:17px">▶</span><span class="dur">2:14</span></div>
+              <div class="tiny bold" data-ar="رحلة القاهرة" data-en="Cairo Trip">رحلة القاهرة</div>
+            </div>
+            <div class="col" style="flex:1;gap:5px">
+              <div class="th g2" style="height:58px"><span style="font-size:17px">▶</span><span class="dur">1:02</span></div>
+              <div class="tiny bold" data-ar="عيد ميلاد سارة" data-en="Sarah's Birthday">عيد ميلاد سارة</div>
+            </div>
+            <div class="col" style="flex:1;gap:5px">
+              <div class="th g3" style="height:58px"><span style="font-size:17px">▶</span><span class="dur">0:48</span></div>
+              <div class="tiny bold" data-ar="يوم على البحر" data-en="Beach Day">يوم على البحر</div>
+            </div>
+          </div>
+
+          <div class="row between">
+            <div class="h2s" data-ar="قوالب سريعة" data-en="Quick templates">قوالب سريعة</div>
+            <div class="tiny grad-text" data-ar="الكل" data-en="All">الكل</div>
+          </div>
+          <div class="row" style="gap:8px">
+            <div class="th g4" style="flex:1;height:52px"><span class="ttl" data-ar="سفر" data-en="Travel">سفر</span></div>
+            <div class="th g5" style="flex:1;height:52px"><span class="ttl" data-ar="ميلاد" data-en="Birthday">ميلاد</span></div>
+            <div class="th g7" style="flex:1;height:52px"><span class="ttl" data-ar="بحر" data-en="Beach">بحر</span></div>
+          </div>
+
+          <div class="bnav">
+            <div class="it on"><span style="font-size:14px">🏠</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></div>
+            <div class="it"><span style="font-size:14px">▦</span><span data-ar="قوالب" data-en="Templates">قوالب</span></div>
+            <div class="fab">+</div>
+            <div class="it"><span style="font-size:14px">▤</span><span data-ar="مشاريع" data-en="Projects">مشاريع</span></div>
+            <div class="it"><span style="font-size:14px">👤</span><span data-ar="حسابي" data-en="Profile">حسابي</span></div>
+          </div>
+        </div>
+      </div></div>
+      <p class="phone-label"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span><small data-ar="زر الإنشاء بالـAI + المشاريع والقوالب" data-en="AI create button + projects & templates">زر الإنشاء بالـAI + المشاريع والقوالب</small></p>
+    </div>
+
+    <!-- ===== 3. Media picker ===== -->
+    <div class="phone-wrap">
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>▲ 100%</span></div>
+        <div class="pad">
+          <div class="row between">
+            <span class="muted" style="font-size:14px">✕</span>
+            <div class="h2s" data-ar="اختار الصور والفيديوهات" data-en="Pick photos & videos">اختار الصور والفيديوهات</div>
+            <span class="grad-text tiny" data-ar="تخطي" data-en="Skip">تخطي</span>
+          </div>
+
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <span class="chip on" data-ar="أفضل اللقطات ✨" data-en="Best moments ✨">أفضل اللقطات ✨</span>
+            <span class="chip" data-ar="الويكند" data-en="Weekend">الويكند</span>
+            <span class="chip" data-ar="البحر" data-en="Beach">البحر</span>
+            <span class="chip" data-ar="القاهرة" data-en="Cairo">القاهرة</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+            <div class="th g1" style="height:62px;font-size:15px">🌅<span class="sel">✓</span></div>
+            <div class="th g2" style="height:62px;font-size:15px">🎂<span class="sel">✓</span><span class="dur">▶ 0:12</span></div>
+            <div class="th g3" style="height:62px;font-size:15px">🏖️<span class="sel">✓</span></div>
+            <div class="th g4" style="height:62px;font-size:15px">🌇</div>
+            <div class="th g5" style="height:62px;font-size:15px">🍜<span class="sel">✓</span></div>
+            <div class="th g6" style="height:62px;font-size:15px">🏙️<span class="dur">▶ 0:08</span></div>
+            <div class="th g7" style="height:62px;font-size:15px">🌊<span class="sel">✓</span></div>
+            <div class="th g1" style="height:62px;font-size:15px">🐪<span class="sel">✓</span></div>
+            <div class="th g2" style="height:62px;font-size:15px">🎉<span class="dur">▶ 0:21</span></div>
+          </div>
+
+          <p class="tiny muted" style="text-align:center" data-ar="24 عنصر مختار · مسح ذكي للصور الضبابية ✓" data-en="24 selected · smart blur scan ✓">24 عنصر مختار · مسح ذكي للصور الضبابية ✓</p>
+
+          <button class="btn p" style="margin-top:auto" data-ar="التالي · 24 عنصر" data-en="Next · 24 items">التالي · 24 عنصر</button>
+        </div>
+      </div></div>
+      <p class="phone-label"><span data-ar="اختيار الملفات" data-en="Media picker">اختيار الملفات</span><small data-ar="ألبومات ذكية + كشف اللقطات المميزة" data-en="Smart albums + best-shot detection">ألبومات ذكية + كشف اللقطات المميزة</small></p>
+    </div>
+
+    <!-- ===== 4. AI Analyzing ===== -->
+    <div class="phone-wrap">
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>▲ 100%</span></div>
+        <div class="pad" style="justify-content:center;gap:14px">
+          <div class="ring">
+            <svg width="118" height="118" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" stroke="#272A52" stroke-width="10" fill="none"/>
+              <circle cx="60" cy="60" r="52" stroke="url(#gr1)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="105" transform="rotate(-90 60 60)"/>
+              <defs><linearGradient id="gr1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#FF4E8D"/></linearGradient></defs>
+            </svg>
+            <b>68%</b>
+          </div>
+
+          <div style="text-align:center">
+            <div class="h2s" data-ar="الذكاء الاصطناعي يشتغل..." data-en="AI is working its magic...">الذكاء الاصطناعي يشتغل...</div>
+            <div class="muted tiny" data-ar="بنحلل 24 ملف على جهازك" data-en="Analyzing 24 files on your device">بنحلل 24 ملف على جهازك</div>
+          </div>
+
+          <div class="card col" style="gap:9px">
+            <div class="row"><span style="color:var(--teal)">✓</span><span class="sm bold" data-ar="قراءة الملفات" data-en="Reading your media">قراءة الملفات</span><span class="tiny muted" style="margin-inline-start:auto">24/24</span></div>
+            <div class="row"><span style="color:var(--teal)">✓</span><span class="sm bold" data-ar="اكتشاف أفضل اللقطات" data-en="Detecting highlights">اكتشاف أفضل اللقطات</span><span class="tiny muted" style="margin-inline-start:auto">18</span></div>
+            <div class="row"><span class="grad-text">◌</span><span class="sm bold" data-ar="اختيار الموسيقى والإيقاع" data-en="Picking music & beat">اختيار الموسيقى والإيقاع</span><span class="tiny muted" style="margin-inline-start:auto" data-ar="جارٍ..." data-en="working...">جارٍ...</span></div>
+            <div class="row"><span class="muted">○</span><span class="sm bold muted" data-ar="بناء القصة" data-en="Building your story">بناء القصة</span></div>
+          </div>
+
+          <div class="card row" style="gap:8px;background:rgba(34,211,197,.08);border-color:rgba(34,211,197,.3)">
+            <span style="font-size:14px">🔒</span>
+            <span class="tiny" data-ar="التحليل على جهازك — خصوصيتك محفوظة" data-en="On-device analysis — your privacy is safe">التحليل على جهازك — خصوصيتك محفوظة</span>
+          </div>
+        </div>
+      </div></div>
+      <p class="phone-label"><span data-ar="تحليل الذكاء الاصطناعي" data-en="AI analyzing">تحليل الذكاء الاصطناعي</span><small data-ar="خطوات مرئية + معالجة على الجهاز" data-en="Visible steps + on-device processing">خطوات مرئية + معالجة على الجهاز</small></p>
+    </div>
+
+    <!-- ===== 5. AI Preview ===== -->
+    <div class="phone-wrap">
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>▲ 100%</span></div>
+        <div class="pad">
+          <div class="row between">
+            <span class="muted" style="font-size:14px">✕</span>
+            <div class="h2s" data-ar="النتيجة" data-en="Your video">النتيجة</div>
+            <span style="font-size:13px">↗</span>
+          </div>
+
+          <div class="th g6" style="height:126px;border-radius:16px">
+            <div style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:15px">▶</div>
+            <span class="dur">00:45</span>
+            <span class="ttl" data-ar="رحلة القاهرة ✨" data-en="Cairo Trip ✨">رحلة القاهرة ✨</span>
+          </div>
+
+          <div class="col" style="gap:4px">
+            <div class="pbar"><i style="width:38%"></i></div>
+            <div class="row between tiny muted"><span>00:12</span><span>00:45</span></div>
+          </div>
+
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <span class="chip on" data-ar="مغامرة 🏔" data-en="Adventure 🏔">مغامرة 🏔</span>
+            <span class="chip" data-ar="مرح 🔥" data-en="Fun 🔥">مرح 🔥</span>
+            <span class="chip" data-ar="هادئ 🌊" data-en="Chill 🌊">هادئ 🌊</span>
+          </div>
+
+          <div class="card row between" style="gap:8px">
+            <div class="row" style="gap:8px">
+              <div style="width:30px;height:30px;min-width:30px;border-radius:10px;background:var(--grad);display:grid;place-items:center">🎵</div>
+              <div class="col">
+                <div class="tiny bold">Habibi Funk — Beat Ride</div>
+                <div class="tiny muted" data-ar="مزامنة الإيقاع مفعّلة" data-en="Beat sync on">مزامنة الإيقاع مفعّلة</div>
+              </div>
+            </div>
+            <div class="wave">
+              <i class="wb" style="height:8px"></i><i class="wb" style="height:14px"></i><i class="wb" style="height:20px"></i><i class="wb" style="height:11px"></i><i class="wb" style="height:17px"></i><i class="wb" style="height:7px"></i><i class="wb" style="height:13px"></i><i class="wb" style="height:19px"></i><i class="wb" style="height:10px"></i><i class="wb" style="height:15px"></i>
+            </div>
+          </div>
+
+          <div class="row" style="gap:8px">
+            <button class="btn o" style="flex:1" data-ar="🎲 أعد المحاولة" data-en="Regenerate 🎲">🎲 أعد المحاولة</button>
+            <button class="btn o" style="flex:1" data-ar="✏️ تعديل" data-en="Edit ✏️">✏️ تعديل</button>
+          </div>
+          <button class="btn p" style="margin-top:auto" data-ar="تصدير فيديو 📤" data-en="Export video 📤">تصدير فيديو 📤</button>
+        </div>
+      </div></div>
+      <p class="phone-label"><span data-ar="معاينة النتيجة" data-en="AI result preview">معاينة النتيجة</span><small data-ar="إعادة توليد + تغيير المزاج والموسيقى" data-en="Regenerate + change mood & music">إعادة توليد + تغيير المزاج والموسيقى</small></p>
+    </div>
+
+    <!-- ===== 6. Editor ===== -->
+    <div class="phone-wrap">
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>▲ 100%</span></div>
+        <div class="pad">
+          <div class="row between">
+            <span style="font-size:14px">←</span>
+            <div class="h2s" data-ar="رحلة القاهرة" data-en="Cairo Trip">رحلة القاهرة</div>
+            <div class="row" style="gap:8px">
+              <span class="muted sm">↶</span><span class="muted sm">↷</span>
+              <span class="chip on" data-ar="تصدير" data-en="Export">تصدير</span>
+            </div>
+          </div>
+
+          <div class="th g1" style="height:112px;border-radius:14px">
+            <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:13px">▶</div>
+            <span class="dur">00:12 / 00:45</span>
+          </div>
+
+          <div class="tl-wrap">
+            <div class="ruler"></div>
+            <div class="clips">
+              <div class="clip g1" style="flex:1.2">0:04</div>
+              <div class="clip g2" style="flex:1">0:06</div>
+              <div class="clip g3 sel" style="flex:1.6">0:09</div>
+              <div class="clip g4" style="flex:1">0:05</div>
+              <div class="clip g5" style="flex:1.3">0:07</div>
+            </div>
+            <div class="aud">
+              <i style="height:6px"></i><i style="height:11px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:6px"></i><i style="height:10px"></i><i style="height:12px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:11px"></i>
+              <span class="tiny" style="margin-inline-start:6px;opacity:.9" data-ar="🎵 موسيقى" data-en="Music 🎵">🎵 موسيقى</span>
+            </div>
+            <div class="playhead"></div>
+          </div>
+
+          <div class="tools">
+            <div class="tool"><div class="ic">✂️</div><span data-ar="تقليم" data-en="Trim">تقليم</span></div>
+            <div class="tool"><div class="ic">T</div><span data-ar="نص" data-en="Text">نص</span></div>
+            <div class="tool"><div class="ic">🎵</div><span data-ar="موسيقى" data-en="Music">موسيقى</span></div>
+            <div class="tool"><div class="ic">🎨</div><span data-ar="فلاتر" data-en="Filters">فلاتر</span></div>
+            <div class="tool"><div class="ic">⏩</div><span data-ar="سرعة" data-en="Speed">سرعة</span></div>
+            <div class="tool"><div class="ic">😀</div><span data-ar="ملصقات" data-en="Stickers">ملصقات</span></div>
+          </div>
+        </div>
+      </div></div>
+      <p class="phone-label"><span data-ar="المحرر (التايم لاين)" data-en="Editor (Timeline)">المحرر (التايم لاين)</span><small data-ar="تحكم يدوي كامل في القص والترتيب والتأثيرات" data-en="Full manual control over cuts, order & effects">تحكم يدوي كامل في القص والترتيب والتأثيرات</small></p>
+    </div>
+
+    <!-- ===== 7. Templates ===== -->
+    <div class="phone-wrap">
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>▲ 100%</span></div>
+        <div class="pad">
+          <div class="h2s" style="font-size:14px" data-ar="القوالب" data-en="Templates">القوالب</div>
+
+          <div class="card row" style="gap:8px;padding:9px 12px">
+            <span class="muted">🔍</span>
+            <span class="muted sm" data-ar="ابحث عن قالب..." data-en="Search templates...">ابحث عن قالب...</span>
+          </div>
+
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <span class="chip on" data-ar="الكل" data-en="All">الكل</span>
+            <span class="chip" data-ar="سفر" data-en="Travel">سفر</span>
+            <span class="chip" data-ar="أعياد ميلاد" data-en="Birthdays">أعياد ميلاد</span>
+            <span class="chip" data-ar="زفاف" data-en="Wedding">زفاف</span>
+            <span class="chip" data-ar="بيزنس" data-en="Business">بيزنس</span>
+            <span class="chip" data-ar="رياضة" data-en="Sports">رياضة</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="card" style="padding:8px">
+              <div class="th g3" style="height:70px">🏖️<span class="chip pro" style="position:absolute;top:5px;inset-inline-start:5px;padding:2px 7px;font-size:7.5px">PRO</span></div>
+              <div class="tiny bold" style="margin-top:6px" data-ar="صيف على البحر" data-en="Beach Summer">صيف على البحر</div>
+              <div class="tiny muted" data-ar="0:30 · 12 لقطة" data-en="0:30 · 12 clips">0:30 · 12 لقطة</div>
+            </div>
+            <div class="card" style="padding:8px">
+              <div class="th g2" style="height:70px">🎂</div>
+              <div class="tiny bold" style="margin-top:6px" data-ar="يوم ميلاد سعيد" data-en="Happy Birthday">يوم ميلاد سعيد</div>
+              <div class="tiny muted" data-ar="0:45 · 16 لقطة" data-en="0:45 · 16 clips">0:45 · 16 لقطة</div>
+            </div>
+            <div class="card" style="padding:8px">
+              <div class="th g1" style="height:70px">⛰️</div>
+              <div class="tiny bold" style="margin-top:6px" data-ar="مغامرة جبلية" data-en="Mountain Trip">مغامرة جبلية</div>
+              <div class="tiny muted" data-ar="1:00 · 20 لقطة" data-en="1:00 · 20 clips">1:00 · 20 لقطة</div>
+            </div>
+            <div class="card" style="padding:8px">
+              <div class="th g5" style="height:70px">💼<span class="chip pro" style="position:absolute;top:5px;inset-inline-start:5px;padding:2px 7px;font-size:7.5px">PRO</span></div>
+              <div class="tiny bold" style="margin-top:6px" data-ar="برومو البيزنس" data-en="Business Promo">برومو البيزنس</div>
+              <div class="tiny muted" data-ar="0:20 · 8 لقطات" data-en="0:20 · 8 clips">0:20 · 8 لقطات</div>
+            </div>
+          </div>
+
+          <div class="bnav">
+            <div class="it"><span style="font-size:14px">🏠</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></div>
+            <div class="it on"><span style="font-size:14px">▦</span><span data-ar="قوالب" data-en="Templates">قوالب</span></div>
+            <div class="fab">+</div>
+            <div class="it"><span style="font-size:14px">▤</span><span data-ar="مشاريع" data-en="Projects">مشاريع</span></div>
+            <div class="it"><span style="font-size:14px">👤</span><span data-ar="حسابي" data-en="Profile">حسابي</span></div>
+          </div>
+        </div>
+      </div></div>
+      <p class="phone-label"><span data-ar="القوالب" data-en="Templates">القوالب</span><small data-ar="قوالب حسب المناسبة مع شارة PRO" data-en="Occasion-based templates with PRO badge">قوالب حسب المناسبة مع شارة PRO</small></p>
+    </div>
+
+    <!-- ===== 8. Export ===== -->
+    <div class="phone-wrap">
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>▲ 100%</span></div>
+        <div class="pad">
+          <div class="h2s" style="font-size:14px" data-ar="تصدير ومشاركة" data-en="Export & Share">تصدير ومشاركة</div>
+
+          <div class="card row" style="gap:10px">
+            <div class="th g2" style="width:62px;height:40px">▶</div>
+            <div class="col">
+              <div class="tiny bold" data-ar="رحلة القاهرة" data-en="Cairo Trip">رحلة القاهرة</div>
+              <div class="tiny muted">00:45 · 1080p</div>
+            </div>
+          </div>
+
+          <div class="col" style="gap:6px">
+            <div class="tiny bold muted" data-ar="الجودة" data-en="Quality">الجودة</div>
+            <div class="seg">
+              <button class="lang-btn" style="background:transparent;border:0;color:#C9CDF5;font:inherit;font-size:10px;font-weight:800;padding:7px 6px;border-radius:9px;cursor:pointer">720p</button>
+              <button class="lang-btn" style="background:var(--grad);border:0;color:#fff;font:inherit;font-size:10px;font-weight:800;padding:7px 6px;border-radius:9px;cursor:pointer">1080p</button>
+              <button class="lang-btn" style="background:transparent;border:0;color:var(--gold);font:inherit;font-size:10px;font-weight:800;padding:7px 6px;border-radius:9px;cursor:pointer">4K PRO</button>
+            </div>
+          </div>
+
+          <div class="col" style="gap:6px">
+            <div class="tiny bold muted" data-ar="المقاس" data-en="Format">المقاس</div>
+            <div class="row" style="gap:6px;flex-wrap:wrap">
+              <span class="chip on" data-ar="ريلز 9:16" data-en="Reels 9:16">ريلز 9:16</span>
+              <span class="chip" data-ar="تيك توك" data-en="TikTok">تيك توك</span>
+              <span class="chip" data-ar="يوتيوب 16:9" data-en="YouTube 16:9">يوتيوب 16:9</span>
+              <span class="chip" data-ar="استوري" data-en="Story">استوري</span>
+            </div>
+          </div>
+
+          <div class="card col" style="gap:8px">
+            <div class="row between">
+              <span class="tiny bold" data-ar="جارٍ التصدير... 72%" data-en="Exporting... 72%">جارٍ التصدير... 72%</span>
+              <span class="tiny grad-text">1080p</span>
+            </div>
+            <div class="pbar"><i style="width:72%"></i></div>
+            <div class="tiny muted" data-ar="بدون علامة مائية ✨ · جودة Pro" data-en="No watermark ✨ · Pro quality">بدون علامة مائية ✨ · جودة Pro</div>
+          </div>
+
+          <div class="col" style="gap:7px">
+            <div class="tiny bold muted" data-ar="مشاركة" data-en="Share">مشاركة</div>
+            <div class="row between" style="padding:0 8px">
+              <div class="sc" style="background:linear-gradient(135deg,#F58529,#DD2A7B)">IG</div>
+              <div class="sc" style="background:#111;border:1px solid var(--line)">TT</div>
+              <div class="sc" style="background:#25D366">WA</div>
+              <div class="sc" style="background:var(--surface2);border:1px solid var(--line)">•••</div>
+            </div>
+          </div>
+
+          <button class="btn p" style="margin-top:auto" data-ar="حفظ في الجاليري" data-en="Save to gallery">حفظ في الجاليري</button>
+        </div>
+      </div></div>
+      <p class="phone-label"><span data-ar="التصدير والمشاركة" data-en="Export & share">التصدير والمشاركة</span><small data-ar="مقاسات اجتماعية جاهزة + جودة Pro" data-en="Social presets + Pro quality">مقاسات اجتماعية جاهزة + جودة Pro</small></p>
+    </div>
+
+    <!-- ===== 9. Settings ===== -->
+    <div class="phone-wrap">
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>▲ 100%</span></div>
+        <div class="pad">
+          <div class="h2s" style="font-size:14px" data-ar="الإعدادات" data-en="Settings">الإعدادات</div>
+
+          <div class="card row between">
+            <div class="row" style="gap:9px">
+              <div style="width:38px;height:38px;min-width:38px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:900">M</div>
+              <div class="col">
+                <div class="tiny bold" data-ar="محمد" data-en="Mohamed">محمد</div>
+                <div class="tiny muted" data-ar="الحساب المجاني" data-en="Free plan">الحساب المجاني</div>
+              </div>
+            </div>
+            <span class="chip on" data-ar="ترقية ✨" data-en="Upgrade ✨">ترقية ✨</span>
+          </div>
+
+          <div class="col" style="gap:6px">
+            <div class="tiny bold muted" data-ar="اللغة" data-en="Language">اللغة</div>
+            <div class="seg">
+              <button class="lang-btn active" data-lang="ar" onclick="setLang('ar')">العربية</button>
+              <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="srow"><span class="sm bold" data-ar="الحفظ التلقائي" data-en="Auto-save">الحفظ التلقائي</span><div class="sw"><i></i></div></div>
+            <div class="srow"><span class="sm bold" data-ar="معاينة HD" data-en="HD preview">معاينة HD</span><div class="sw"><i></i></div></div>
+            <div class="srow"><span class="sm bold" data-ar="الإشعارات" data-en="Notifications">الإشعارات</span><div class="sw off"><i></i></div></div>
+          </div>
+
+          <div class="card col" style="gap:7px">
+            <div class="row between">
+              <span class="sm bold" data-ar="التخزين" data-en="Storage">التخزين</span>
+              <span class="tiny muted">12.4 GB / 64 GB</span>
+            </div>
+            <div class="pbar"><i style="width:19%"></i></div>
+          </div>
+
+          <div class="card">
+            <div class="srow"><span class="sm" data-ar="الخصوصية والأمان" data-en="Privacy & security">الخصوصية والأمان</span><span class="muted">›</span></div>
+            <div class="srow"><span class="sm" data-ar="عن مونتاجي" data-en="About Montajy">عن مونتاجي</span><span class="muted">›</span></div>
+            <div class="srow"><span class="sm" style="color:#FF6B81" data-ar="تسجيل الخروج" data-en="Log out">تسجيل الخروج</span><span class="muted">›</span></div>
+          </div>
+
+          <div class="bnav">
+            <div class="it"><span style="font-size:14px">🏠</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></div>
+            <div class="it"><span style="font-size:14px">▦</span><span data-ar="قوالب" data-en="Templates">قوالب</span></div>
+            <div class="fab">+</div>
+            <div class="it"><span style="font-size:14px">▤</span><span data-ar="مشاريع" data-en="Projects">مشاريع</span></div>
+            <div class="it on"><span style="font-size:14px">👤</span><span data-ar="حسابي" data-en="Profile">حسابي</span></div>
+          </div>
+        </div>
+      </div></div>
+      <p class="phone-label"><span data-ar="الإعدادات" data-en="Settings">الإعدادات</span><small data-ar="تبديل اللغة AR/EN + الحساب والتخزين" data-en="AR/EN language switch + account & storage">تبديل اللغة AR/EN + الحساب والتخزين</small></p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ DESIGN SYSTEM ============ -->
+<section class="sec">
+  <h2><span data-ar="نظام التصميم" data-en="Design System">نظام التصميم</span> <span class="tag">Design System</span></h2>
+  <p class="desc" data-ar="هوية بصرية «استوديو» داكنة بتدرجات جريئة — مصممة عشان الفيديو هو البطل، والواجهة تشتغل بسلاسة بالعربي (RTL) والإنجليزي." data-en="A dark studio identity with bold gradients — designed so the video is the hero, and the UI works seamlessly in both Arabic (RTL) and English.">هوية بصرية «استوديو» داكنة بتدرجات جريئة — مصممة عشان الفيديو هو البطل، والواجهة تشتغل بسلاسة بالعربي (RTL) والإنجليزي.</p>
+
+  <div class="cards4">
+    <div class="big-card">
+      <div class="h2s" style="margin-bottom:12px" data-ar="الألوان" data-en="Colors">الألوان</div>
+      <div class="swatch" style="background:#0B0C1A"></div>
+      <div class="kv"><span data-ar="الخلفية" data-en="Background">الخلفية</span><b>#0B0C1A</b></div>
+      <div class="swatch" style="background:var(--grad);margin-top:10px"></div>
+      <div class="kv"><span data-ar="التدرج الأساسي" data-en="Primary gradient">التدرج الأساسي</span><b>#7C5CFF → #FF4E8D</b></div>
+      <div class="row" style="gap:8px;margin-top:10px">
+        <div style="flex:1"><div class="swatch" style="height:44px;background:#22D3C5;margin:0 0 6px"></div><div class="tiny muted">Teal #22D3C5</div></div>
+        <div style="flex:1"><div class="swatch" style="height:44px;background:#FFC53D;margin:0 0 6px"></div><div class="tiny muted">Gold #FFC53D</div></div>
+        <div style="flex:1"><div class="swatch" style="height:44px;background:#15172E;margin:0 0 6px"></div><div class="tiny muted">Surface #15172E</div></div>
+      </div>
+    </div>
+
+    <div class="big-card">
+      <div class="h2s" style="margin-bottom:12px" data-ar="الخطوط" data-en="Typography">الخطوط</div>
+      <div class="kv"><span data-ar="العنوان الرئيسي" data-en="H1">العنوان الرئيسي</span><b>25 / 32 · Bold</b></div>
+      <div style="font-size:23px;font-weight:900;margin:6px 0 12px" data-ar="مونتاجي ✦" data-en="Montajy ✦">مونتاجي ✦</div>
+      <div class="kv"><span data-ar="عنوان فرعي" data-en="H2">عنوان فرعي</span><b>14 / 20 · Bold</b></div>
+      <div class="h2s" style="margin:6px 0 12px" data-ar="اعمل فيديو بالذكاء الاصطناعي" data-en="Create a video with AI">اعمل فيديو بالذكاء الاصطناعي</div>
+      <div class="kv"><span data-ar="نص أساسي" data-en="Body">نص أساسي</span><b>12 / 18 · Regular</b></div>
+      <div class="sm muted" style="margin:6px 0 12px" data-ar="اختار لقطاتك وسيب الباقي علينا — نص واضح ومريح للقراءة" data-en="Pick your clips and we do the rest — clear, comfortable reading text">اختار لقطاتك وسيب الباقي علينا — نص واضح ومريح للقراءة</div>
+      <div class="kv"><span data-ar="الخط العربي" data-en="Arabic font">الخط العربي</span><b>Tajawal / Almarai</b></div>
+      <div class="kv"><span data-ar="الخط الإنجليزي" data-en="Latin font">الخط الإنجليزي</span><b>Poppins / Inter</b></div>
+    </div>
+
+    <div class="big-card">
+      <div class="h2s" style="margin-bottom:12px" data-ar="المكوّنات" data-en="Components">المكوّنات</div>
+      <div class="col" style="gap:9px">
+        <button class="btn p" data-ar="زر أساسي (Primary)" data-en="Primary button">زر أساسي (Primary)</button>
+        <button class="btn o" data-ar="زر ثانوي (Outline)" data-en="Secondary (Outline)">زر ثانوي (Outline)</button>
+        <div class="row" style="gap:7px;flex-wrap:wrap">
+          <span class="chip on" data-ar="مفعّل" data-en="Active">مفعّل</span>
+          <span class="chip" data-ar="عادي" data-en="Default">عادي</span>
+          <span class="chip pro">PRO</span>
+        </div>
+        <div class="row between" style="background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:10px 12px">
+          <span class="sm bold" data-ar="مفتاح تشغيل" data-en="Toggle switch">مفتاح تشغيل</span>
+          <div class="row" style="gap:8px"><div class="sw"><i></i></div><div class="sw off"><i></i></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="big-card">
+      <div class="h2s" style="margin-bottom:12px" data-ar="قواعد التصميم" data-en="Design rules">قواعد التصميم</div>
+      <div class="kv"><span data-ar="زوايا البطاقات" data-en="Card radius">زوايا البطاقات</span><b>18–22 px</b></div>
+      <div class="kv"><span data-ar="الأزرار" data-en="Buttons">الأزرار</span><b>Pill (999px)</b></div>
+      <div class="kv"><span data-ar="التباعد الأساسي" data-en="Base spacing">التباعد الأساسي</span><b>4 px grid</b></div>
+      <div class="kv"><span data-ar="الشريط السفلي" data-en="Bottom nav">الشريط السفلي</span><b data-ar="5 عناصر + زر إنشاء مركزي" data-en="5 items + central create">5 عناصر + زر إنشاء مركزي</b></div>
+      <div class="kv"><span data-ar="دعم RTL" data-en="RTL support">دعم RTL</span><b data-ar="كامل — مرآة التخطيط" data-en="Full — mirrored layout">كامل — مرآة التخطيط</b></div>
+      <div class="kv"><span data-ar="الوصولية" data-en="Accessibility">الوصولية</span><b data-ar="تباين AA + أهداف لمس 44px" data-en="AA contrast + 44px touch targets">تباين AA + أهداف لمس 44px</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI PIPELINE ============ -->
+<section class="sec">
+  <h2><span data-ar="كيف الذكاء الاصطناعي بيشتغل" data-en="How the AI Works">كيف الذكاء الاصطناعي بيشتغل</span> <span class="tag">AI Pipeline</span></h2>
+  <p class="desc" data-ar="خط معالجة من 5 مراحل — التحليل الأساسي على جهاز المستخدم للخصوصية والسرعة، والسحابة مساعدة اختيارية." data-en="A 5-stage pipeline — core analysis runs on-device for privacy & speed, with optional cloud assist.">خط معالجة من 5 مراحل — التحليل الأساسي على جهاز المستخدم للخصوصية والسرعة، والسحابة مساعدة اختيارية.</p>
+  <div class="flow">
+    <div class="step"><div class="n">01</div><div class="bold sm" data-ar="الاستيراد الذكي" data-en="Smart ingest">الاستيراد الذكي</div><p class="tiny muted" style="margin-top:5px" data-ar="تجميع، كشف تكرار، ترتيب زمني، تجميع اللقطات المتتابعة" data-en="Grouping, dedup, chronological order, burst grouping">تجميع، كشف تكرار، ترتيب زمني، تجميع اللقطات المتتابعة</p></div>
+    <div class="step"><div class="n">02</div><div class="bold sm" data-ar="التحليل على الجهاز" data-en="On-device analysis">التحليل على الجهاز</div><p class="tiny muted" style="margin-top:5px" data-ar="جودة، حدّة، وجوه، حركة، تقطيع مشاهد، شبكة الإيقاع" data-en="Quality, sharpness, faces, motion, scene cuts, beat grid">جودة، حدّة، وجوه، حركة، تقطيع مشاهد، شبكة الإيقاع</p></div>
+    <div class="step"><div class="n">03</div><div class="bold sm" data-ar="الاختيار والقصة" data-en="Selection & story">الاختيار والقصة</div><p class="tiny muted" style="margin-top:5px" data-ar="أفضل اللقطات + قوس قصصي (مقدمة ← أبرز اللقطات ← خاتمة)" data-en="Best shots + story arc (intro → highlights → outro)">أفضل اللقطات + قوس قصصي (مقدمة ← أبرز اللقطات ← خاتمة)</p></div>
+    <div class="step"><div class="n">04</div><div class="bold sm" data-ar="الإخراج الذكي" data-en="AI directing">الإخراج الذكي</div><p class="tiny muted" style="margin-top:5px" data-ar="قص على الإيقاع، انتقالات، تترات وترجمات AR/EN، مزامنة موسيقى" data-en="Beat-synced cuts, transitions, AR/EN captions, music match">قص على الإيقاع، انتقالات، تترات وترجمات AR/EN، مزامنة موسيقى</p></div>
+    <div class="step"><div class="n">05</div><div class="bold sm" data-ar="التصدير" data-en="Export">التصدير</div><p class="tiny muted" style="margin-top:5px" data-ar="ترميز GPU سريع + مقاسات اجتماعية جاهزة + fallback سحابي" data-en="Fast GPU encode + social presets + cloud fallback">ترميز GPU سريع + مقاسات اجتماعية جاهزة + fallback سحابي</p></div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="sec">
+  <h2><span data-ar="لماذا Montajy؟" data-en="Why Montajy?">لماذا Montajy؟</span> <span class="tag">Highlights</span></h2>
+  <div class="cards4">
+    <div class="big-card">
+      <div style="font-size:22px">✦</div>
+      <div class="h2s" style="margin:8px 0 6px" data-ar="AI Director" data-en="AI Director">AI Director</div>
+      <p class="sm muted" data-ar="يقيم كل لقطة ويختار أفضل اللحظات ويحكي قصة كاملة — وأنت تراجع النتيجة وتعدّل لو حبيت." data-en="Scores every shot, picks the best moments and builds a full story — you review and tweak.">يقيم كل لقطة ويختار أفضل اللحظات ويحكي قصة كاملة — وأنت تراجع النتيجة وتعدّل لو حبيت.</p>
+    </div>
+    <div class="big-card">
+      <div style="font-size:22px">🎵</div>
+      <div class="h2s" style="margin:8px 0 6px" data-ar="مزامنة الإيقاع" data-en="Beat Sync">مزامنة الإيقاع</div>
+      <p class="sm muted" data-ar="القص والانتقالات متزامنة مع إيقاع الموسيقى — النتيجة تحس إنها مونتاج محترف." data-en="Cuts and transitions land on the music beat — the result feels professionally edited.">القص والانتقالات متزامنة مع إيقاع الموسيقى — النتيجة تحس إنها مونتاج محترف.</p>
+    </div>
+    <div class="big-card">
+      <div style="font-size:22px">🌍</div>
+      <div class="h2s" style="margin:8px 0 6px" data-ar="عربي أصلي + English" data-en="Native Arabic + English">عربي أصلي + English</div>
+      <p class="sm muted" data-ar="واجهة عربية كاملة بدعم RTL حقيقي، وتترات وترجمات بالعربي والإنجليزي — مش ترجمة حرفية." data-en="Full Arabic UI with true RTL, plus Arabic & English captions — not machine-literal translations.">واجهة عربية كاملة بدعم RTL حقيقي، وتترات وترجمات بالعربي والإنجليزي — مش ترجمة حرفية.</p>
+    </div>
+    <div class="big-card">
+      <div style="font-size:22px">🔒</div>
+      <div class="h2s" style="margin:8px 0 6px" data-ar="خصوصيتك أولاً" data-en="Privacy first">خصوصيتك أولاً</div>
+      <p class="sm muted" data-ar="التحليل على جهازك افتراضيًا — صورك وفيديوهاتك مش بتتسحب لأي سيرفر من غير إذنك." data-en="On-device analysis by default — your media never leaves your phone without consent.">التحليل على جهازك افتراضيًا — صورك وفيديوهاتك مش بتتسحب لأي سيرفر من غير إذنك.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b data-ar="حزمة تصميم تطبيق مونتاجي · Montajy" data-en="Montajy app design package">حزمة تصميم تطبيق مونتاجي · Montajy</b><br>
+  <span data-ar="الخطة التقنية والتجارية الكاملة في ملف PLAN.md · لون/خط/مكونات قابلة للتعديل حسب ملاحظاتك" data-en="Full technical & business plan in PLAN.md · colors, fonts & components are adjustable to your feedback">الخطة التقنية والتجارية الكاملة في ملف PLAN.md · لون/خط/مكونات قابلة للتعديل حسب ملاحظاتك</span>
+</footer>
+
+</div>
+
+<script>
+function setLang(l){
+  var html=document.documentElement;
+  html.lang=l;
+  html.dir=(l==='ar')?'rtl':'ltr';
+  document.querySelectorAll('[data-ar]').forEach(function(el){
+    var v=el.getAttribute(l==='ar'?'data-ar':'data-en');
+    if(v!==null) el.textContent=v;
+  });
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    if(b.dataset.lang) b.classList.toggle('active', b.dataset.lang===l);
+  });
+}
+setLang('ar');
+</script>
+</body>
+</html>
